@@ -211,6 +211,14 @@ latency, throughput, key-read, or resource improvement from local static EXPLAIN
 Put risks, rejected alternatives, supporting statistics work, partial scope, and runtime follow-up
 inside `Caveats and next validation`. Do not create separate top-level sections for them.
 
+Within the existing template, tie the recommendation to the first measured
+change in work or the specific predicted change. Include the strongest losing
+case, what would reverse the decision and the smallest missing check. Label
+incident observations, captured plans, local measurements and source inference
+at the claim. For reduced fixtures give scale and distribution differences.
+When reconstructing SQL, include the full shareable statement inline under
+the existing SQL and redaction rules. Identify any substituted literals.
+
 ## Exact Report Template
 
 For `Binding first`, `Index first`, and `TiFlash / MPP first`, the final report must have exactly

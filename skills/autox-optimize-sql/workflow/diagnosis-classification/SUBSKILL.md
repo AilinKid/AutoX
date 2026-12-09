@@ -48,6 +48,18 @@ Do not write "cardinality estimation is suspicious" without confirming that esti
 actually wrong from runtime stats. If `estRows` roughly matches `actRows` at the relevant scan or
 join input, statistics may be accurate and the problem is likely elsewhere.
 
+Check the incident timeline against a comparable healthy window. A later
+change cannot explain earlier recovery. With static evidence only, mark time
+and actual rows unknown and keep competing explanations provisional.
+
+For stable plans with CPU growth, separate execution frequency from CPU per
+completion, compilation and waiting. Check connection reuse, prepare/execute/
+close rates, cache eligibility, misses and invalidation against the target build.
+Seek same-instance incident profiles and an unaffected control. Follow caller
+stacks before attributing CPU to a mechanism. For example, background sweep
+samples alone leave foreground GC contention unproven. Look for request-path
+sweep and matching lock waits. Record profile gaps and off-window samples.
+
 ## Locate the Bottleneck
 
 After historical plan comparison, locate the bottleneck in the current slow plan before deciding
@@ -95,6 +107,13 @@ outer rows
   -> total KV/TiKV wall time
   -> observed latency
 ```
+
+Follow join fanout into downstream aggregation, sort and exchange. Compare
+input/output rows, row width, memory and spill. Check whether earlier filtering
+or semantically safe preaggregation would reduce the dominant work. A join
+algorithm change can leave the same large intermediate result. Inclusive
+parent times overlap children, worker times overlap, and spill bytes alone
+cannot quantify elapsed I/O.
 
 ### IndexHashJoin / IndexJoin Bulk-Probe Rule
 
@@ -254,6 +273,14 @@ inferring order behavior only from operator names:
 - `pkg/planner/core/optimizer.go`: `Apply` and order behavior, including reorder buffering;
 - target-version physical operator implementations: child required properties and exact order
   preservation or destruction.
+
+For pagination, track requested offset plus count, entries scanned, surviving
+outer rows, distinct correlation keys, actual inner loops/RPCs and final rows
+separately. Check blocking operators and whether execution exhausted the range.
+Compare per-probe estimates on the same basis as cumulative actuals. Trace
+expected child demand separately from observed early termination. For example,
+300,000 entries scanned with 20 surviving rows and 10 results cannot establish
+300,000 probes. A smaller LIMIT can change both estimated demand and plan.
 
 ## Root Cause Classes
 
@@ -542,6 +569,12 @@ alone is not sufficient.
 
 ### Index Candidate
 
+Check coverage after column pruning, including full values needed for residual
+filters, joins and output. For prefix or partial indexes, verify remaining
+lookups and predicate rechecks per path in the target build. Check every arm
+of IndexMerge. Test paging indexes against both common and scarce matches.
+
+
 Generate an Index candidate when the diagnosis shows a missing or ineffective access path with a
 clear scan-reduction mechanism.
 
@@ -608,6 +641,12 @@ Before generating the candidate, check:
 - whether a historical MPP plan exists for the same digest;
 - whether the current TiKV plan performs a large read or weakly selective probe workload that MPP
   can plausibly improve.
+
+When explaining an engine switch, separate eligibility, ordinary cost choice
+and any version-specific override. Check natural plans with identical inputs,
+then use paired traces to locate the first differing decision. A forced plan
+only tests feasibility. Include both favorable and adverse parameter patterns
+before recommending a fixed engine, especially for ordered Apply.
 
 Distinguish three mechanisms explicitly:
 

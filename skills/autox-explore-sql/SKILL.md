@@ -5,12 +5,24 @@ description: Explore a reproduced or advisory TiDB SQL case, trace optimizer beh
 
 # AutoX Explore SQL
 
-Use the worked examples in `../autox-optimize-sql/references/sql-tuning-guide.zh.md`.
 Keep the captured execution alongside the bare baseline. For each promising
 alternative, identify the first operator expected to do less work and why the
 original plan missed it (eligibility, pruning, estimates, cost, or reuse).
 Mark unknowns. Test one change at a time locally, including a parameter group
 where the alternative could lose.
+
+When explaining a plan choice, compare natural and forced plans separately.
+Trace where the alternative first disappears. For builds with an MPP risk
+override, record eligible alternatives, ordinary cost winner, trigger inputs,
+exclusions and final selection from paired traces. A newly eligible plan can
+change the outcome with identical risk estimates. Check the exact build before
+using thresholds. When varying a cost factor, compare both competing paths
+within each setting and check whether the winner or physical work changed.
+
+For ordered Apply, vary LIMIT and match position independently. Hold overall
+selectivity fixed while moving matches toward the end of scan order. Include
+a case with fewer matches than requested. Compare ordered lookup, selective
+access plus TopN, and eligible MPP alternatives under identical settings.
 
 Read `../autox-optimize-sql/references/case-contract.md`.
 

@@ -5,7 +5,17 @@ description: Normalize and compare baseline and candidate TiDB execution plans, 
 
 # AutoX Compare Plans
 
-Apply the comparison examples in `../autox-optimize-sql/references/sql-tuning-guide.zh.md`.
+For approved local runtime comparisons, pair runs by build, data, statistics,
+parameters and session settings. Separate index creation from statistics
+refresh where feasible, otherwise attribute the combined change. Record
+scale relative to production, warmups, repetitions and run order. Alternate
+variants and report per-group latency spread and work. Weight aggregate
+savings only with representative frequencies. Retain slower cases even when
+a candidate avoids the worst regression.
+
+Check equivalent results before ranking. For rewrites, exercise duplicates,
+NULLs, empty inputs, collation, ordering ties and changed expression evaluation
+or errors as applicable. Reject observed mismatches. Flag untested semantics.
 Report separately whether the intervention took effect, changed physical work,
 and improved measured outcomes. Include adverse parameter groups and failed
 predictions in the decision. With estimates alone, leave runtime benefit open.

@@ -189,6 +189,17 @@ For each representative execution, preserve:
 `Plan before` in the final report depends on this production runtime evidence. Do not replace it
 with local `EXPLAIN`.
 
+Pair slow and fast samples by schema, parameter values/types, instance,
+load and time zone where possible. Preserve differences including prepared
+execution, cache and binding state. Slow-log counts alone can miss frequent
+cheap calls. Use aligned workload counts for fleet or CPU impact.
+
+If a summary omits the query or truncates SQL, inspect available diagnostic
+slow logs. Correlate plan digest with SQL digest, schema and timestamp.
+Recover full predicates and parameter lists before replay. Label missing
+values and synthetic substitutions. Inspect each replayer for actual execution
+fields and retain their capture window separately from local replay output.
+
 ## Detect Plan Variation
 
 Detect meaningful plan variation for the same digest:

@@ -317,6 +317,24 @@ Use `EXPLAIN ANALYZE` only when local data is intentionally loaded, safe, and re
 
 Lower estimated cost alone is not validation.
 
+Report hinted shape, binding match and runtime separately. For an explicitly
+supplied local binding, preserve the original database, parentheses, aliases,
+query blocks and every UNION arm in FOR and USING. Check hint scope and the
+actual inner side per arm. When execution is authorized locally, replay the
+original application statement without injected hints, including prepared
+types when applicable. Immediately read the target-version binding-use signal
+(e.g. `@@last_plan_from_binding`) in that session. Collect EXPLAIN warnings
+separately. Repeat the target statement if diagnostics overwrite last-statement
+state. Leave matching unverified when only hinted EXPLAIN is available.
+
+For an approved cache experiment, confirm misses and warm hits directly
+(e.g. `@@last_plan_from_cache` where supported), inspect skip warnings and
+compare fresh and reused sessions. Preserve the application's statement
+lifecycle. Hold offered rate and concurrency fixed, reverse run order and
+record offered, dropped and completed requests, CPU, allocations and tail
+latency. Cache effects can change compilation work with identical plans.
+Route these through CPU diagnosis independently of plan candidate ranking.
+
 ## Index Candidate Validation
 
 For `type: index` candidates:
@@ -389,6 +407,12 @@ generated for a broader MPP shape.
 
 If production already has TiFlash replicas but local validation cannot make the desired MPP plan
 appear, do not claim local validation success.
+
+Hypothetical replicas establish planning eligibility only. For authorized
+runtime trials verify real replica readiness, schema compatibility and actual
+MPP execution. Treat service timeouts as incomplete trials. Across builds
+reuse compatible data and stats, checking table, generated-column and index
+IDs after import. Record whether MPP was allowed, forced or naturally chosen.
 
 ## Plan Explore Fallback
 
