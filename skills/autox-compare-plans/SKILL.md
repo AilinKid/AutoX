@@ -5,6 +5,11 @@ description: Normalize and compare baseline and candidate TiDB execution plans, 
 
 # AutoX Compare Plans
 
+Apply the comparison examples in `../autox-optimize-sql/references/sql-tuning-guide.zh.md`.
+Report separately whether the intervention took effect, changed physical work,
+and improved measured outcomes. Include adverse parameter groups and failed
+predictions in the decision. With estimates alone, leave runtime benefit open.
+
 Read `../autox-optimize-sql/references/case-contract.md`.
 
 1. Require at least one generated candidate or compared plan set, together with

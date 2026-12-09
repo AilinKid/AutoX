@@ -5,6 +5,13 @@ description: Explore a reproduced or advisory TiDB SQL case, trace optimizer beh
 
 # AutoX Explore SQL
 
+Use the worked examples in `../autox-optimize-sql/references/sql-tuning-guide.zh.md`.
+Keep the captured execution alongside the bare baseline. For each promising
+alternative, identify the first operator expected to do less work and why the
+original plan missed it (eligibility, pruning, estimates, cost, or reuse).
+Mark unknowns. Test one change at a time locally, including a parameter group
+where the alternative could lose.
+
 Read `../autox-optimize-sql/references/case-contract.md`.
 
 1. Require a reproduced or advisory TiDB SQL case with the minimum

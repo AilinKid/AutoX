@@ -134,7 +134,10 @@ manifest.
 
 ## Diagnosis Loading Rule
 
-After `problem_profile_built`, read `workflow/diagnosis-classification/SUBSKILL.md`.
+After `problem_profile_built`, read `workflow/diagnosis-classification/SUBSKILL.md`
+and use the matching examples in `references/sql-tuning-guide.zh.md`.
+For competing explanations, identify one observation that would change the
+recommendation. Carry the result or missing measurement into the report.
 Root-cause classes such as `scan_amplification`, `wrong_access_path`, and
 `non_optimizer_bottleneck` are labels inside that workflow, not separate subskills.
 

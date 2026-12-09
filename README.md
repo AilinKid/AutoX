@@ -11,6 +11,8 @@ AutoX is read-only for the target cluster. It does not create production
 bindings, change production indexes, modify a cluster, or verify production
 outcomes.
 
+中文手册见 [我怎么排查一条慢 SQL](skills/autox-optimize-sql/references/sql-tuning-guide.zh.md)。
+
 AutoX v0 diagnoses read-only `SELECT` statements only. Automatic ranking
 excludes write DML, transaction control, DDL, administrative statements, and
 locking `SELECT ... FOR UPDATE`.
